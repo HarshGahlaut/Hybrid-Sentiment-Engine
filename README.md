@@ -1,4 +1,4 @@
-# Hybrid-Sentiment-Engine
+# Hybrid-Sentiment-Analysis-Engine
 ### 🚀 A Flexible, High-Accuracy Sentiment Classification Framework
 A high-accuracy hybrid sentiment analysis engine achieving a 90% F1 score by combining classical ML and transformer-based deep learning. Fully dataset-agnostic, it allows you to upload any text dataset and define custom sentiment labels (e.g., positive/negative, good/bad, helpful/unhelpful). Built with a modular, production-ready pipeline for preprocessing, training, evaluation, and model export, this project offers a scalable and flexible approach to real-world NLP classification.
 
@@ -9,6 +9,22 @@ A high-accuracy hybrid sentiment analysis engine achieving a 90% F1 score by com
 
 <br>
 
+## 📘 Project Highlights
+
+The notebook is designed to be highly interactive and educational:
+
+- **Step-by-step execution:**  
+  Each cell demonstrates a clear phase of the workflow — preprocessing, training, evaluation, and inference — making it easy to follow, learn from, and modify.
+
+- **Sample outputs for clarity:**  
+  Intermediate results (cleaned text, tokenization previews, predictions, metrics) are displayed throughout to help users understand how the model processes data.
+
+- **Automatic visualization:**  
+  After every dataset analysis, the notebook generates a clean **bar graph** summarizing predictions.  
+  This visualization can be used directly in presentations, documentation, or reporting.
+  
+<br>
+
 ## 📂 Repository Structure
 > The project is organized to separate classical ML artifacts, transformer checkpoints, 
 > and the main notebook for reproducibility and easy navigation.
@@ -16,7 +32,10 @@ A high-accuracy hybrid sentiment analysis engine achieving a 90% F1 score by com
 - **sentiment_analysis_model.ipynb** — Main training + evaluation notebook  
 - **requirements.txt** — Project dependencies  
 - **artifacts/** — Classical ML artifacts (TF-IDF, LogReg, metrics, etc.)  
-- **distilb_sentiment_best/** — Final DistilBERT model checkpoint
+- **Hosted Model** — DistilBERT Sentiment Classifier  
+The full fine-tuned model is hosted on Hugging Face due to size limits:
+https://huggingface.co/HarshGahlaut/distilb-sentiment-best
+
 
 
 ## Quick Start
@@ -66,6 +85,21 @@ jupyter notebook sentiment_analysis_model.ipynb
 | DistilBERT Transformer     | ~90%     | Best accuracy + semantics |
 | TF-IDF + Logistic Regression | ~87%     | Strong lightweight baseline |
 
+
+<br>
+
+## Using the Hosted Transformer Model
+
+Load the model directly from Hugging Face:
+
+```python
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+model_id = "HarshGahlaut/distilb-sentiment-best"
+
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForSequenceClassification.from_pretrained(model_id)
+```
 
 <br>
 
