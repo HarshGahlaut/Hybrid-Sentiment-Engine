@@ -1,2 +1,86 @@
 # Hybrid-Sentiment-Engine
-A hybrid sentiment analysis model achieving 90% F1 by combining classical ML and DistilBERT. The system is dataset-agnostic and lets you define custom labels (e.g., positive/negative or good/bad), making it flexible, scalable, and ready for real-world NLP tasks.
+### 🚀 A Flexible, High-Accuracy Sentiment Classification Framework
+A high-accuracy hybrid sentiment analysis engine achieving a 90% F1 score by combining classical ML and transformer-based deep learning. Fully dataset-agnostic, it allows you to upload any text dataset and define custom sentiment labels (e.g., positive/negative, good/bad, helpful/unhelpful). Built with a modular, production-ready pipeline for preprocessing, training, evaluation, and model export, this project offers a scalable and flexible approach to real-world NLP classification.
+
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![Transformers](https://img.shields.io/badge/HF-Transformers-green)
+![Model](https://img.shields.io/badge/Model-DistilBERT-brightgreen)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
+<br>
+
+## 📂 Repository Structure
+> The project is organized to separate classical ML artifacts, transformer checkpoints, 
+> and the main notebook for reproducibility and easy navigation.
+
+- **sentiment_analysis_model.ipynb** — Main training + evaluation notebook  
+- **requirements.txt** — Project dependencies  
+- **artifacts/** — Classical ML artifacts (TF-IDF, LogReg, metrics, etc.)  
+- **distilb_sentiment_best/** — Final DistilBERT model checkpoint
+
+
+## Quick Start
+```bash
+git clone https://github.com/<your-username>/Hybrid-Sentiment-Engine
+cd Hybrid-Sentiment-Engine
+pip install -r requirements.txt
+jupyter notebook sentiment_analysis_model.ipynb
+```
+<br>
+
+## How the Pipeline Works
+1. **Load Dataset**  
+   Load IMDb by default or upload your own CSV/JSON/text dataset.
+
+2. **Preprocess Text**  
+   - HTML-safe cleaning  
+   - Unicode normalization  
+   - Lowercasing + punctuation handling  
+   - spaCy lemmatization (with fallback)
+
+3. **Train Classical Model**  
+   - TF-IDF vectorization  
+   - Logistic Regression classifier  
+   - Saves model + vectorizer inside `artifacts/`
+
+4. **Train Transformer Model (DistilBERT)**  
+   - Tokenize dataset with HuggingFace tokenizer  
+   - Fine-tune DistilBERT using the Trainer API  
+   - Save best checkpoint to `distilb_sentiment_best/`
+
+5. **Evaluate Performance**  
+   - F1 score, accuracy, precision, recall  
+   - Compare classical vs transformer performance
+
+6. **Export Models**  
+   - `.joblib` files for classical ML  
+   - Full HuggingFace folder for DistilBERT  
+   - Ready for inference in any Python environment
+  
+
+<br>
+
+## Model Performance
+| Model                       | F1 Score | Notes                     |
+|----------------------------|----------|---------------------------|
+| DistilBERT Transformer     | ~90%     | Best accuracy + semantics |
+| TF-IDF + Logistic Regression | ~87%     | Strong lightweight baseline |
+
+
+<br>
+
+## Custom Dataset Requrement
+You can use any text dataset as long as it contains:
+- **Reviews** 
+
+Custom labels are fully supported in the UI input box when the cell is executed, such as:
+- positive / negative  
+- good / bad  
+- toxic / clean  
+- any domain-specific categories  
+
+The model automatically adapts to your dataset with minimal changes.
+
+
+
+
