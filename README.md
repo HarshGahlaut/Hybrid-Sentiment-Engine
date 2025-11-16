@@ -109,8 +109,7 @@ You can use any text dataset as long as it contains:
 
 Custom labels are fully supported in the UI input box when the cell is executed, such as:
 - positive / negative  
-- good / bad  
-- toxic / clean  
+- good / bad
 - any domain-specific categories  
 
 The model automatically adapts to your dataset with minimal changes.
